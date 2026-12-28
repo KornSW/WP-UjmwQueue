@@ -4,6 +4,11 @@
 
 *(none)*
 
+## v 0.2.0
+released **2026-12-28**, including:
+ - New Feature: authenticated in-process processor transport
+
+
 ## v 0.1.2
 released **2026-11-12**, including:
  - Merge branch 'master' of https://github.com/KornSW/WP-UjmwQueue

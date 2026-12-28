@@ -1,13 +1,13 @@
 {
-  "currentVersionWithSuffix": "0.1.2",
+  "currentVersionWithSuffix": "0.2.0",
   "releaseType": "",
-  "currentVersion": "0.1.2",
+  "currentVersion": "0.2.0",
   "currentMajor": 0,
-  "currentMinor": 1,
-  "currentFix": 2,
-  "previousVersion": "0.1.1",
-  "changeGrade": "fix",
-  "versionTimeInfo": "13:15:54",
-  "versionDateInfo": "2026-11-12",
-  "versionNotes": "- Merge branch 'master' of https://github.com/KornSW/WP-UjmwQueue\n- iteration 3\n"
+  "currentMinor": 2,
+  "currentFix": 0,
+  "previousVersion": "0.1.2",
+  "changeGrade": "minor",
+  "versionTimeInfo": "13:17:08",
+  "versionDateInfo": "2026-12-28",
+  "versionNotes": "- New Feature: authenticated in-process processor transport\n"
 }
