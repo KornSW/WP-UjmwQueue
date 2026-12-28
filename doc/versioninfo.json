@@ -1,13 +1,13 @@
 {
-  "currentVersionWithSuffix": "0.2.0",
+  "currentVersionWithSuffix": "0.3.0",
   "releaseType": "",
-  "currentVersion": "0.2.0",
+  "currentVersion": "0.3.0",
   "currentMajor": 0,
-  "currentMinor": 2,
+  "currentMinor": 3,
   "currentFix": 0,
-  "previousVersion": "0.1.2",
+  "previousVersion": "0.2.0",
   "changeGrade": "minor",
-  "versionTimeInfo": "13:17:08",
+  "versionTimeInfo": "13:20:16",
   "versionDateInfo": "2026-12-28",
-  "versionNotes": "- New Feature: authenticated in-process processor transport\n"
+  "versionNotes": "- New Feature: optional cooperative in-process processor wakeup\n"
 }

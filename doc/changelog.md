@@ -4,6 +4,11 @@
 
 *(none)*
 
+## v 0.3.0
+released **2026-12-28**, including:
+ - New Feature: optional cooperative in-process processor wakeup
+
+
 ## v 0.2.0
 released **2026-12-28**, including:
  - New Feature: authenticated in-process processor transport
