@@ -218,6 +218,10 @@ final class QueueService {
    */
   public function waitForTermination(Entry $entry, float $maxSeconds): Entry {
     $deadline = microtime(true) + $maxSeconds;
+    $reloaded = $this->entries->find($entry->id);
+    if ($reloaded !== null) {
+      $entry = $reloaded;
+    }
     $sleepMicroseconds = 100000;
     while (!$entry->state->isTerminal() && microtime(true) < $deadline) {
       $remainingMicroseconds = (int) (($deadline - microtime(true)) * 1000000);

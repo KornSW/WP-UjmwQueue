@@ -51,9 +51,9 @@ final class QueueApi {
    *
    * @throws InvalidArgumentException for an invalid route, method name or request JSON
    */
-  public function invoke(string $route, string $methodName, string $requestJson): string {
+  public function invoke(string $route, string $methodName, string $requestJson, bool $wakeLocal = false): string {
     $queue = $this->queueService->getOrLearnQueue(self::validateRoute($route));
-    return $this->operations->initiate($queue, self::validateMethodName($methodName), self::validateRequest($requestJson), false, 0.0);
+    return $this->operations->initiate($queue, self::validateMethodName($methodName), self::validateRequest($requestJson), false, 0.0, $wakeLocal);
   }
 
   /**
@@ -63,14 +63,15 @@ final class QueueApi {
    *
    * @throws InvalidArgumentException for an invalid route, method name or request JSON
    */
-  public function invokeLongRunning(string $route, string $methodName, string $requestJson, float $waitSeconds = 0.0): string {
+  public function invokeLongRunning(string $route, string $methodName, string $requestJson, float $waitSeconds = 0.0, bool $wakeLocal = false): string {
     $queue = $this->queueService->getOrLearnQueue(self::validateRoute($route));
     return $this->operations->initiate(
       $queue,
       self::validateMethodName($methodName),
       self::validateRequest($requestJson),
       true,
-      $this->operations->limitWaitSeconds($waitSeconds)
+      $this->operations->limitWaitSeconds($waitSeconds),
+      $wakeLocal
     );
   }
 

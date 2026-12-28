@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace KornSW\UjmwQueue\Relay;
 
 use KornSW\UjmwQueue\Clock;
+use KornSW\UjmwQueue\Api\ProcessorWakeup;
 use KornSW\UjmwQueue\Protocol\Json;
 use KornSW\UjmwQueue\Queue\Entry;
 use KornSW\UjmwQueue\Queue\QueueRecord;
@@ -27,8 +28,12 @@ final class CallerOperations {
    * Enqueues a call. Long-running: returns after at most 'waitSeconds' with the final result (no 'asyncId') or with
    * the 'async' state. Regular: blocks until the entry has terminated or the synchronous timeout elapsed.
    */
-  public function initiate(QueueRecord $queue, string $methodName, string $requestJson, bool $isLongRunning, float $waitSeconds): string {
+  public function initiate(QueueRecord $queue, string $methodName, string $requestJson, bool $isLongRunning, float $waitSeconds, bool $wakeLocal = false): string {
     $enqueueResult = $this->queueService->enqueue($queue, $methodName, $requestJson, $isLongRunning);
+    if ($wakeLocal && $enqueueResult === QueueService::FAULT_NO_PROCESSOR) {
+      ProcessorWakeup::trigger($queue->route);
+      $enqueueResult = $this->queueService->enqueue($queue, $methodName, $requestJson, $isLongRunning);
+    }
     if (is_string($enqueueResult)) {
       if ($isLongRunning) {
         return Json::buildObject(['fault' => $enqueueResult, 'async' => ['execState' => 3]]);
@@ -36,6 +41,10 @@ final class CallerOperations {
       return Json::encode(['fault' => $enqueueResult]);
     }
 
+    if ($wakeLocal) {
+      ProcessorWakeup::trigger($queue->route);
+      $enqueueResult = $this->queueService->waitForTermination($enqueueResult, 0.0);
+    }
     if ($isLongRunning) {
       $entry = $this->queueService->waitForTermination($enqueueResult, $waitSeconds);
       if ($entry->state->isTerminal()) {

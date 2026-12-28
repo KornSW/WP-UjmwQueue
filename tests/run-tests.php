@@ -7,5 +7,6 @@ declare(strict_types=1);
 
 require __DIR__ . '/bootstrap.php';
 require __DIR__ . '/protocol-tests.php';
+require __DIR__ . '/wakeup-tests.php';
 
 exit(TestRun::finish());
