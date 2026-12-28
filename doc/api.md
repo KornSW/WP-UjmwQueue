@@ -60,3 +60,7 @@ if ($state->async->execState === 2) {
 
 - Waiting (`invoke`, `waitSeconds`) blocks the current PHP request just like the HTTP variants. Prefer `invokeLongRunning` with a short wait, then `poll`.
 - Endpoint locks, the setting "New endpoints are locked by default", capacity, the incoming call wait timeout and monitoring apply to in-process calls as well.
+
+## In-process processor transport
+
+`Api\\ProcessorApi::get()->request($route, $verb, $query, $processorKey, $body = '')` returns the existing HttpResponse (status, body, headers), without network access or emitting HTTP. The exact same ProcessorEndpoint handles dequeue, heartbeat, completion and release. A valid processor key and matching route permissions are still required; locks, leases, capacity and monitoring are unchanged. The caller must pass the usual processor identity and polling authentication parameters. This API does not schedule or execute handlers; the embedding plugin owns its tick lifecycle. Never expose the processor key to browsers. External processors continue using the HTTP API unchanged.

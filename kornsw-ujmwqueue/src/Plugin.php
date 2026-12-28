@@ -8,6 +8,7 @@ use KornSW\UjmwQueue\Admin\AdminAjax;
 use KornSW\UjmwQueue\Admin\AdminPage;
 use KornSW\UjmwQueue\Admin\StatusSnapshot;
 use KornSW\UjmwQueue\Api\QueueApi;
+use KornSW\UjmwQueue\Api\ProcessorApi;
 use KornSW\UjmwQueue\Http\RelayRouter;
 use KornSW\UjmwQueue\Maintenance\Retention;
 use KornSW\UjmwQueue\Monitoring\Notifier;
@@ -39,7 +40,8 @@ final class Plugin {
     private readonly RelayRouter $relayRouter,
     private readonly AdminPage $adminPage,
     private readonly AdminAjax $adminAjax,
-    private readonly QueueApi $api
+    private readonly QueueApi $api,
+    private readonly ProcessorApi $processorApi
   ) {
   }
 
@@ -71,6 +73,11 @@ final class Plugin {
   public static function getApi(): QueueApi {
     self::boot();
     return self::$instance->api;
+  }
+
+  public static function getProcessorApi(): ProcessorApi {
+    self::boot();
+    return self::$instance->processorApi;
   }
 
   /**
@@ -113,7 +120,8 @@ final class Plugin {
       new RelayRouter($settings, $queueRepository, $callerEndpoint, $processorEndpoint),
       new AdminPage($settings, $keyStore),
       new AdminAjax($queueRepository, $processorRegistry, $entryRepository, $queueService, $snapshot),
-      new QueueApi($queueRepository, $queueService, $callerOperations)
+      new QueueApi($queueRepository, $queueService, $callerOperations),
+      new ProcessorApi($processorEndpoint)
     );
   }
 
